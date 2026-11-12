@@ -24,8 +24,8 @@ return {
       require("catppuccin").setup({
         background = {
           light = "latte",
-          dark = "macchiato",
-          -- dark = "mocha", -- oled
+          -- dark = "macchiato",
+          dark = "mocha", -- zedokai_oled
         },
         dim_inactive = {
           -- enabled = true,
@@ -74,13 +74,11 @@ return {
             -- SignColumn = { bg = C.mantle },
             -- FoldColumn = { bg = C.mantle },
 
-            -- NeoTreeNormal = { bg = C.crust },
-            -- NeoTreeNormalNC = { bg = C.crust },
-            -- NeoTreeEndOfBuffer = { bg = C.crust },
-            -- NeoTreeWinSeparator = { bg = C.crust, fg = C.crust },
-            NeoTreeNormal = { bg = C.base },
-            NeoTreeNormalNC = { bg = C.base },
-            NeoTreeWinSeparator = { bg = C.base, fg = C.crust },
+            NeoTreeNormal = { bg = C.mantle },
+            NeoTreeNormalNC = { bg = C.mantle },
+            NeoTreeEndOfBuffer = { bg = C.mantle },
+            NeoTreeWinSeparator = { bg = C.mantle, fg = C.mantle },
+            NeoTreeDimIcon = { fg = C.overlay1 },
 
             MarkviewInlineCode = { bg = C.none },
 
@@ -203,19 +201,50 @@ return {
           },
 
           -- oled
+          -- mocha = {
+          --   text = "#f5f5f5",
+          --   subtext1 = "#ebebeb",
+          --   subtext0 = "#e0e0e0",
+          --   overlay2 = "#cccccc",
+          --   overlay1 = "#b3b3b3",
+          --   overlay0 = "#999999",
+          --   surface2 = "#424242",
+          --   surface1 = "#3d3d3d",
+          --   surface0 = "#202020",
+          --   base = "#000000",
+          --   mantle = "#0c0c0c",
+          --   crust = "#141414",
+          -- },
+
+          -- zedokai_oled: hal_ristretto accents on black
           mocha = {
-            text = "#f5f5f5",
-            subtext1 = "#ebebeb",
-            subtext0 = "#e0e0e0",
-            overlay2 = "#cccccc",
-            overlay1 = "#b3b3b3",
-            overlay0 = "#999999",
-            surface2 = "#424242",
-            surface1 = "#3d3d3d",
-            surface0 = "#202020",
+            green = "#69a53f",
+            yellow = "#eebe71",
+            peach = "#c38a4d",
+            mauve = "#dc74a1",
+            red = "#f46871",
+            maroon = "#ffa097",
+            teal = "#00a8a8",
+            sky = "#66d5e6",
+            sapphire = "#4d9fce",
+            blue = "#4d9fce",
+            lavender = "#91caff",
+            pink = "#ffa8c9",
+            rosewater = "#ffa8c9",
+            flamingo = "#ffa097",
+
+            text = "#b8aeae",
+            subtext1 = "#aa9d9d",
+            subtext0 = "#9a8e8e",
+            overlay2 = "#8b7e7e",
+            overlay1 = "#796d6c",
+            overlay0 = "#716565",
+            surface2 = "#584e4e",
+            surface1 = "#484040",
+            surface0 = "#211c1c",
             base = "#000000",
-            mantle = "#0c0c0c",
-            crust = "#141414",
+            mantle = "#0b0909",
+            crust = "#161313",
           },
 
           -- white

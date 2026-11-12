@@ -63,6 +63,21 @@ return {
 
     {
         "nvim-neo-tree/neo-tree.nvim",
+        init = function()
+            -- Icons go gray while the tree is unfocused.
+            local dim = "NeoTreeDirectoryIcon:NeoTreeDimIcon,NeoTreeFileIcon:NeoTreeDimIcon"
+            for _, color in ipairs({ "Azure", "Blue", "Cyan", "Green", "Grey", "Orange", "Purple", "Red", "Yellow" }) do
+                dim = dim .. ",MiniIcons" .. color .. ":NeoTreeDimIcon"
+            end
+            vim.api.nvim_create_autocmd({ "WinEnter", "WinLeave" }, {
+                group = vim.api.nvim_create_augroup("neotree_dim_icons", {}),
+                callback = function(ev)
+                    if vim.bo[ev.buf].filetype ~= "neo-tree" then return end
+                    vim.w.neotree_winhl = vim.w.neotree_winhl or vim.wo.winhighlight
+                    vim.wo.winhighlight = ev.event == "WinLeave" and vim.w.neotree_winhl .. "," .. dim or vim.w.neotree_winhl
+                end,
+            })
+        end,
         opts = function (_, opts)
             opts.close_if_last_window = true;
             opts.filesystem.filtered_items = {

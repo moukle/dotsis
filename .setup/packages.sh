@@ -25,6 +25,7 @@ packages_cli=(
     "openssh"
     "starship"
     "tmux"
+    "tuicr"
     "unzip"
 
     "yazi"
@@ -64,6 +65,8 @@ packages_wm=(
 
     "niri"
     "noctalia"
+    "gpu-screen-recorder"
+    "slurp"
     "xdg-desktop-portal-gtk"
     "xdg-desktop-portal-gnome"
     "gnome-keyring"

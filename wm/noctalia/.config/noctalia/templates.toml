@@ -1,0 +1,3 @@
+[theme.templates.user.niri-border]
+input_path  = "templates/niri-border.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/border.kdl"

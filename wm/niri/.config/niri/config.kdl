@@ -32,6 +32,7 @@ prefer-no-csd
 
 spawn-at-startup "vicinae" "server"
 spawn-at-startup "noctalia"
+spawn-sh-at-startup "~/.local/bin/blur_wallpaper.sh"
 spawn-at-startup "zen-browser"
 
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "phinger-cursors-light"
@@ -80,14 +81,13 @@ blur {
 }
 
 layout {
-    gaps 20
+    gaps 0
 
     focus-ring {
         width 3
     }
     border {
-        off
-        width 1
+        width 2
     }
 
     preset-column-widths {
@@ -98,12 +98,12 @@ layout {
 
     default-column-width { proportion 0.5; }
 
-    // struts {
-    //     left 5
-    //     right 5
-    //     top 5
-    //     bottom 5
-    // }
+    struts {
+        left 20
+        right 20
+        top 20
+        bottom 20
+    }
 
     tab-indicator {
         hide-when-single-tab
@@ -139,7 +139,7 @@ layer-rule {
 }
 
 window-rule {
-    geometry-corner-radius 20
+    geometry-corner-radius 0
     clip-to-geometry true
 
     shadow {
@@ -150,6 +150,11 @@ window-rule {
         color "#58585890"
         draw-behind-window true
     }
+}
+
+window-rule {
+    match is-floating=true
+    geometry-corner-radius 20
 }
 
 window-rule {
@@ -173,7 +178,8 @@ layer-rule {
     }
 
     shadow {
-        on
+        // on
+        off
         softness 100
         spread 4
         draw-behind-window true
@@ -404,4 +410,5 @@ binds {
 
 // include "~/.cache/wal/niri-colors.kdl"
 include "noctalia.kdl"
+include "border.kdl"
 include optional=true "local.kdl"

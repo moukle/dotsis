@@ -1,0 +1,4 @@
+theme_dark = "hal-ristretto"
+theme_light = "canvas-sun"
+leader = " "
+diff_watch_interval_ms = 1000

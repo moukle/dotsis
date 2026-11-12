@@ -124,7 +124,7 @@ return {
               end
 
               if vim.v.virtnum < 0 then
-                return "-"
+                return (vim.wo[args.win].number or vim.wo[args.win].relativenumber) and "-" or ""
               end
 
               local line = require("statuscol.builtin").lnumfunc(args)

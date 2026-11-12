@@ -17,7 +17,8 @@ center = [ "media", "group:g1" ]
 end = [ "group:g2", "group:g3" ]
 font_family = "SF Pro Rounded"
 margin_ends = 0
-position = "right"
+radius_bottom_left = 0
+radius_bottom_right = 0
 scale = 1.4500000141561031
 shadow = false
 start = [ "group:g4" ]
@@ -27,26 +28,29 @@ thickness = 55
     accordion = true
     accordion_direction = "start"
     border = ""
+    border_width = 1.0
     enabled = true
     fill = "surface_container"
     id = "g3"
-    members = [ "session", "clipboard", "volume", "cpu", "control-center", "notifications" ]
+    members = [ "session", "clipboard", "volume", "cpu", "control-center", "notifications", "current" ]
     opacity = 0.30000001192092896
     padding = 6.0
 
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
+    border_width = 1.0
     enabled = true
     fill = "surface_container"
     id = "g2"
-    members = [ "tray", "recorder", "widget", "battery" ]
+    members = [ "tray", "recorder", "widget", "battery", "bar" ]
     opacity = 0.30000001192092896
     padding = 6.0
 
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
+    border_width = 1.0
     enabled = true
     fill = "surface_container"
     id = "g1"
@@ -57,6 +61,7 @@ thickness = 55
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
+    border_width = 1.0
     enabled = true
     fill = "surface_container"
     id = "g4"
@@ -264,12 +269,15 @@ filter_order = [ "filter" ]
 lock_keys = false
 media = false
 
+[plugin_settings."icefish/phone-connect"]
+battery_display = "hidden"
+
 [plugins]
-enabled = [ "oldirtty/color_picker", "noctalia/screen_recorder" ]
+enabled = [ "oldirtty/color_picker", "noctalia/screen_recorder", "thaer99ob/default-apps", "icefish/phone-connect" ]
 
 [shell]
 avatar_path = "/home/mori/Pictures/Wallpapers/Old/Walls/paid/mellomarsh_square.png"
-font_family = "SF Pro Rounded"
+font_family = "SF Pro Display"
 polkit_agent = true
 screen_time_enabled = true
 ui_scale = 1.4500000141561031
@@ -288,9 +296,10 @@ gpu_poll_seconds = 5
 
 [theme]
 builtin = "Ayu"
-community_palette = "Ayu Blue"
-custom_palette = "zedokai"
+community_palette = "Catppuccin Mocha Mauve-Lavender"
+custom_palette = "zedokai_oled"
 mode = "auto"
+pure_black_dark = true
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -300,15 +309,17 @@ wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
+transition = [ "fade" ]
+transition_duration = 0
 
     [wallpaper.default]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
 
     [wallpaper.last]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"
@@ -344,7 +355,7 @@ directory = "~/Pictures/Wallpapers"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
+    custom_palette = "zedokai_oled"
     palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Old/Walls/annie-williams-EXCeGbyolPY-unsplash.jpg"
     theme_mode = "auto"
@@ -366,7 +377,7 @@ directory = "~/Pictures/Wallpapers"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "melon"
+    custom_palette = "zedokai"
     palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/new/forrest-cavale-17x5rTAAvXM-unsplash.jpg"
     theme_mode = "auto"
@@ -399,7 +410,7 @@ directory = "~/Pictures/Wallpapers"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
+    custom_palette = "melon"
     palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
     theme_mode = "auto"
@@ -410,11 +421,20 @@ directory = "~/Pictures/Wallpapers"
     path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
     theme_mode = "auto"
 
+    [[wallpaper.favorite]]
+    custom_palette = "oled"
+    palette_source = "custom"
+    path = "/home/mori/Pictures/Wallpapers/Deep Dark/World Beast.jpg"
+    theme_mode = "auto"
+
 [widget.active_window]
 display = "icon_only"
 icon_size = 18
 interactive = false
 min_length = 40
+
+[widget.bar]
+type = "icefish/phone-connect:bar"
 
 [widget.battery]
 display_mode = "graphic"
@@ -431,6 +451,9 @@ enabled = false
 show_label = false
 show_value = false
 stat = "cpu_temp"
+
+[widget.current]
+type = "thaer99ob/default-apps:current"
 
 [widget.media]
 album_art_only = true
