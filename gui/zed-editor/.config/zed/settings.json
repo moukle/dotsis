@@ -125,7 +125,7 @@
     "diagnostics": false,
   },
   "icon_theme": {
-    "mode": "system",
+    "mode": "light",
     "light": "Material Icon Theme",
     "dark": "Material Icon Theme",
   },
@@ -276,9 +276,9 @@
   },
   "base_keymap": "VSCode",
   "theme": {
-    "mode": "system",
+    "mode": "light",
     "light": "Zedokai Light (Filter Sun)",
-    "dark": "Zedokai (Filter Ristretto)",
+    "dark": "Zedokai Darker (Filter Spectrum)",
   },
   "unnecessary_code_fade": 0.8,
   "relative_line_numbers": "wrapped",

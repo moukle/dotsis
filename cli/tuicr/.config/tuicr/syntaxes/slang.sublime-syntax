@@ -1,0 +1,26 @@
+%YAML 1.2
+---
+# Slang shading language: Slang/HLSL keywords on top of the bundled C++ grammar.
+name: Slang
+scope: source.slang
+file_extensions: [slang, slangh]
+
+contexts:
+  main:
+    - match: '\[(shader|numthreads|vk::\w+|mutating|ForceInline|Differentiable|BackwardDifferentiable|unroll|loop|branch|flatten)\b'
+      scope: storage.modifier.attribute.slang
+    - match: '\b(import|module|implementing|__include|__exported)\b'
+      scope: keyword.control.import.slang
+    - match: '\b(interface|extension|associatedtype|typealias|property|subscript|func|let|var|where|This|__generic)\b'
+      scope: keyword.declaration.slang
+    - match: '\b(in|out|inout|uniform|static|const|groupshared|nointerpolation|linear|centroid|precise|export|public|internal|private|no_diff)\b'
+      scope: storage.modifier.slang
+    - match: '\b(float|half|double|int|uint|bool|int8_t|uint8_t|int16_t|uint16_t|int64_t|uint64_t|float16_t|float64_t)([1-4](x[1-4])?)?\b'
+      scope: storage.type.slang
+    - match: '\b(vector|matrix|Texture[123]D(Array|MS)?|TextureCube(Array)?|RWTexture[123]D(Array)?|SamplerState|SamplerComparisonState|(RW)?StructuredBuffer|(RW)?ByteAddressBuffer|ConstantBuffer|ParameterBlock|Ptr|Optional|Tuple|DifferentialPair|RaytracingAccelerationStructure)\b'
+      scope: support.type.slang
+    - match: '\b(SV_\w+)\b'
+      scope: support.constant.semantic.slang
+    - match: '\b(fwd_diff|bwd_diff|detach|is|as)\b'
+      scope: keyword.operator.slang
+    - include: scope:source.c++

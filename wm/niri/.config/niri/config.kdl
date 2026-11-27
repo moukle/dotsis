@@ -34,6 +34,7 @@ spawn-at-startup "vicinae" "server"
 spawn-at-startup "noctalia"
 spawn-sh-at-startup "~/.local/bin/blur_wallpaper.sh"
 spawn-at-startup "zen-browser"
+spawn-sh-at-startup "~/.config/niri/dev-layout.sh"
 
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-theme" "phinger-cursors-light"
 spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "cursor-size" "32"
@@ -81,13 +82,13 @@ blur {
 }
 
 layout {
-    gaps 0
+    gaps 15
 
     focus-ring {
-        width 3
+        width 2
     }
     border {
-        width 2
+        width 1
     }
 
     preset-column-widths {
@@ -99,21 +100,20 @@ layout {
     default-column-width { proportion 0.5; }
 
     struts {
-        left 20
-        right 20
-        top 20
-        bottom 20
+        left 10
+        right 10
+        top 10
+        bottom 10
     }
 
     tab-indicator {
         hide-when-single-tab
-        place-within-column
-        gap 10
+        gap -12
         width 10
         length total-proportion=0.1
         position "left"
-        gaps-between-tabs 5
-        corner-radius 13
+        gaps-between-tabs 4
+        corner-radius 0
     }
 
     center-focused-column "never"
@@ -139,15 +139,15 @@ layer-rule {
 }
 
 window-rule {
-    geometry-corner-radius 0
+    geometry-corner-radius 10
     clip-to-geometry true
 
     shadow {
-        off
+        on
         softness 12
         spread 4
         offset x=0 y=0
-        color "#58585890"
+        // color "#58585890"
         draw-behind-window true
     }
 }
@@ -187,7 +187,7 @@ layer-rule {
 }
 
 workspace "browser"
-workspace "dev"
+workspace "dev1"
 workspace "dev2"
 workspace "game"
 workspace "social"
@@ -198,6 +198,24 @@ window-rule {
     open-on-workspace "browser"
     open-maximized true
     open-focused true
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty\.dev1\."#
+    open-on-workspace "dev1"
+    open-focused false
+    open-maximized true
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty\.dev2\."#
+    open-on-workspace "dev2"
+    open-focused false
+}
+
+window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty\.dev2\.nvim$"#
+    default-column-display "tabbed"
 }
 
 window-rule {
@@ -236,7 +254,7 @@ window-rule {
 window-rule {
     match app-id="discord"
     match app-id="Spotify"
-    open-on-workspace "sozial"
+    open-on-workspace "social"
     open-focused true
 }
 

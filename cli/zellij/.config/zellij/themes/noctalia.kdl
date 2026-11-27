@@ -1,15 +1,146 @@
 themes {
   noctalia {
-    fg "#969899"
-    bg "#000000"
-    black "#1b1818"
-    red "#cb4e5c"
-    green "#83bf57"
-    yellow "#c38a4d"
-    blue "#378cbb"
-    magenta "#c55f8c"
-    cyan "#1bc0bf"
-    white "#928687"
-    orange "#cb7e4e"
+    text_unselected {
+      base "#969899"
+      background "#000000"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    text_selected {
+      base "#969899"
+      background "#211c1c"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    ribbon_unselected {
+      base "#fff1f3"
+      background "#322929"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#85dacc"
+      emphasis_2 "#a8a9eb"
+      emphasis_3 "#fd6883"
+    }
+    ribbon_hover {
+      base "#fff1f3"
+      background "#716060"
+      emphasis_0 "#fff1f3"
+      emphasis_1 "#fff1f3"
+      emphasis_2 "#fff1f3"
+      emphasis_3 "#fff1f3"
+    }
+    ribbon_selected {
+      base "#000000"
+      background "#f9cc6c"
+      emphasis_0 "#000000"
+      emphasis_1 "#000000"
+      emphasis_2 "#000000"
+      emphasis_3 "#000000"
+    }
+    exit_code_success {
+      base "#83bf57"
+      background 0
+      emphasis_0 "#1bc0bf"
+      emphasis_1 "#1b1818"
+      emphasis_2 "#c55f8c"
+      emphasis_3 "#378cbb"
+    }
+    exit_code_error {
+      base "#cb4e5c"
+      background 0
+      emphasis_0 "#c38a4d"
+      emphasis_1 0
+      emphasis_2 0
+      emphasis_3 0
+    }
+    frame_selected {
+      base "#83bf57"
+      background 0
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#c55f8c"
+      emphasis_3 0
+    }
+    frame_highlight {
+      base "#f9cc6c"
+      background 0
+      emphasis_0 "#c55f8c"
+      emphasis_1 0
+      emphasis_2 "#f9cc6c"
+      emphasis_3 "#f9cc6c"
+    }
+    table_title {
+      base "#83bf57"
+      background 0
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    table_cell_unselected {
+      base "#969899"
+      background "#1b1818"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    table_cell_selected {
+      base "#969899"
+      background "#000000"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    list_unselected {
+      base "#928687"
+      background "#1b1818"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    list_selected {
+      base "#928687"
+      background "#000000"
+      emphasis_0 "#f9cc6c"
+      emphasis_1 "#1bc0bf"
+      emphasis_2 "#83bf57"
+      emphasis_3 "#c55f8c"
+    }
+    multiplayer_user_colors {
+      player_1 "#c55f8c"
+      player_2 "#378cbb"
+      player_3 0
+      player_4 "#c38a4d"
+      player_5 "#1bc0bf"
+      player_6 0
+      player_7 "#cb4e5c"
+      player_8 0
+      player_9 0
+      player_10 0
+    }
+    terminal_colors {
+      black "#1b1818"
+      red "#cb4e5c"
+      green "#83bf57"
+      yellow "#c38a4d"
+      blue "#378cbb"
+      magenta "#c55f8c"
+      cyan "#1bc0bf"
+      white "#928687"
+      bright_black "#685959"
+      bright_red "#ff7c76"
+      bright_green "#beff9b"
+      bright_yellow "#ffcf80"
+      bright_blue "#7bb6f9"
+      bright_magenta "#ff98b9"
+      bright_cyan "#7fedfd"
+      bright_white "#cac4c5"
+    }
   }
 }

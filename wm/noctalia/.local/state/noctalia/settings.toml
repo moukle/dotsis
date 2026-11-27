@@ -1,51 +1,39 @@
-config_version = 16
+config_version = 20
 
 [accessibility]
-ui_scale = 1.4000000134110451
+ui_scale = 1.400000013411045
 
 [backdrop]
-blur_intensity = 0.76999998278915882
+blur_intensity = 0.7699999827891588
 enabled = true
 tint_intensity = 0.0
 
 [bar.default]
-background_opacity = 0.4999999888241291
+background_opacity = 0.789999982342124
 capsule = true
 capsule_opacity = 0.4999999888241291
-capsule_thickness = 0.69999998807907104
+capsule_thickness = 0.699999988079071
 center = [ "media", "group:g1" ]
-end = [ "group:g2", "group:g3" ]
+end = [
+    "tray",
+    "current",
+    "recorder",
+    "widget",
+    "battery",
+    "bar",
+    "clipboard",
+    "volume",
+    "notifications",
+    "cpu",
+    "session",
+    "control-center"
+]
 font_family = "SF Pro Rounded"
 margin_ends = 0
-radius_bottom_left = 0
-radius_bottom_right = 0
 scale = 1.4500000141561031
 shadow = false
 start = [ "group:g4" ]
 thickness = 55
-
-    [[bar.default.capsule_group]]
-    accordion = true
-    accordion_direction = "start"
-    border = ""
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g3"
-    members = [ "session", "clipboard", "volume", "cpu", "control-center", "notifications", "current" ]
-    opacity = 0.30000001192092896
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g2"
-    members = [ "tray", "recorder", "widget", "battery", "bar" ]
-    opacity = 0.30000001192092896
-    padding = 6.0
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -125,6 +113,9 @@ show_dots = true
 show_instance_count = false
 smart_auto_hide = true
 
+[hot_corners.bottom_left]
+action = "window_switcher"
+
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
@@ -156,7 +147,8 @@ widget_order = [
     "lockscreen-login-box@eDP-1",
     "lockscreen-login-box@winit",
     "lockscreen-login-box@DP-2",
-    "lockscreen-widget-0000000000000001"
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
 ]
 
     [lockscreen_widgets.grid]
@@ -167,8 +159,8 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 128.0
     box_width = 720.0
-    cx = 1920.000244140625
-    cy = 1963.2000732421875
+    cx = 1920.0
+    cy = 1944.0
     output = "DP-2"
     placement_height = 2160.0
     placement_width = 3840.0
@@ -177,7 +169,7 @@ widget_order = [
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
         background_color = "surface_container"
-        background_opacity = 0.81000000000000005
+        background_opacity = 0.81
         background_radius = 32.0
         center_password_text = false
         input_opacity = 1.0
@@ -187,6 +179,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = false
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = false
@@ -215,6 +208,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -243,16 +237,17 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-    box_height = 64.0
-    box_width = 128.0
-    cx = 1920.000244140625
-    cy = 158.40000915527344
+    box_height = 448.0
+    box_width = 448.0
+    cx = 3520.0
+    cy = 280.0
     output = "DP-2"
     placement_height = 2160.0
     placement_width = 3840.0
@@ -260,10 +255,41 @@ widget_order = [
     type = "clock"
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        background_opacity = 0.32
+        center_text = true
+        clock_style = "analog"
         shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 3547.800048828125
+    cy = 2005.9998779296875
+    output = "DP-2"
+    placement_height = 2160.0
+    placement_width = 3840.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        album_art_background = false
+        album_art_blur = 24
+        audio_visualizer = false
+        background = true
+        background_color = "surface"
+        background_opacity = 0.8
+        background_padding = 10
+        background_radius = 12
+        color = "on_surface"
+        font_family = ""
+        hide_when_no_media = false
+        layout = "horizontal"
+        shadow = true
 
 [notification]
 filter_order = [ "filter" ]
+offset_x = 8
 
 [osd.kinds]
 lock_keys = false
@@ -299,7 +325,6 @@ builtin = "Ayu"
 community_palette = "Catppuccin Mocha Mauve-Lavender"
 custom_palette = "zedokai_oled"
 mode = "auto"
-pure_black_dark = true
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -312,120 +337,89 @@ directory = "~/Pictures/Wallpapers"
 transition = [ "fade" ]
 transition_duration = 0
 
+    [wallpaper.automation]
+    pause_on_fullscreen = true
+
     [wallpaper.default]
-    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.last]
-    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/.cache/noctalia/blurred/e71e1923322d2e70bbfdd69d21fdc7bb.png"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
-    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Old/Walls/Krumm/8.jpeg"
-    theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "melon"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/abstract/resource-database--99fZmpzbBQ-unsplash.jpg"
-    theme_mode = "dark"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/Krumm/2.jpeg"
-    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Old/Walls/wallhaven-4l2p20.jpg"
-    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/annie-williams-EXCeGbyolPY-unsplash.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/alex-siale-qH36EgNjPJY-unsplash.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/will-xiang-Ubyt7aqUMCU-unsplash.webp"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/ducks/debbie-tsoi-tt34.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/new/forrest-cavale-17x5rTAAvXM-unsplash.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Rotation/will-xiang-0NlnKkX0Wd8-unsplash.jpg"
 
     [[wallpaper.favorite]]
     custom_palette = "zedokai_oled"
     palette_source = "custom"
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/annie-williams-EXCeGbyolPY-unsplash.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/alex-siale-qH36EgNjPJY-unsplash.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/will-xiang-Ubyt7aqUMCU-unsplash.webp"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    custom_palette = "melon"
-    palette_source = "custom"
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/ducks/debbie-tsoi-tt34.png"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
-    path = "/home/mori/Pictures/Wallpapers/new/forrest-cavale-17x5rTAAvXM-unsplash.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
-    path = "/home/mori/Pictures/Wallpapers/Rotation/will-xiang-0NlnKkX0Wd8-unsplash.jpg"
-    theme_mode = "auto"
-
-    [[wallpaper.favorite]]
     path = "/home/mori/Pictures/Wallpapers/kram/Horizont_6k/Horizont_6k/Horizont_6k_1.png"
+    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/Horizont_6k/Horizont_6k/Horizont_6k_8.png"
-    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/Horizont_6k/Horizont_6k/Horizont_6k_2.png"
-    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/Schroff_6k/6k/Schroff_6k.heic"
-    theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "melon"
+    custom_palette = "zedokai_oled"
     palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "zedokai"
+    custom_palette = "zedokai_oled"
     palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
-    custom_palette = "oled"
-    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Deep Dark/World Beast.jpg"
-    theme_mode = "auto"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Rotation/inapickle.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/mori/Pictures/Wallpapers/Rotation/DSC_9329_night.jpg"
 
 [widget.active_window]
 display = "icon_only"
@@ -438,7 +432,7 @@ type = "icefish/phone-connect:bar"
 
 [widget.battery]
 display_mode = "graphic"
-scale = 0.69999999999999996
+scale = 0.7
 show_label = false
 
 [widget.clock]
@@ -470,8 +464,8 @@ type = "oldirtty/color_picker:widget"
 [widget.workspaces]
 active_pill_size = 2.5500000000000003
 capsule_radius = "auto"
-empty_color = "surface"
-inactive_pill_size = 1.1000000000000001
+empty_color = "on_surface_variant"
+inactive_pill_size = 1.1
 labels_only_when_occupied = true
 occupied_color = "tertiary"
 scale = 1.3

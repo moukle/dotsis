@@ -65,6 +65,10 @@ return {
             DiffText = { bg = require("catppuccin.utils.colors").darken(C.yellow, 0.22, C.base) },
             DiffTextAdd = { bg = require("catppuccin.utils.colors").darken("#4f9a3c", 0.30, C.base) },
 
+            -- Catppuccin tints hunks outside the cursor at 0.095, too faint to spot changes.
+            NeogitDiffAdd = { bg = require("catppuccin.utils.colors").darken(C.green, 0.22, C.base), fg = C.green },
+            NeogitDiffDelete = { bg = require("catppuccin.utils.colors").darken(C.red, 0.22, C.base), fg = C.red },
+
             -- No row background: plugins/neogit.lua draws file headers as pills.
             NeogitDiffHeader = { fg = C.text },
             NeogitDiffHeaderHighlight = { fg = C.text },

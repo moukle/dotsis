@@ -35,18 +35,18 @@
 # end
 
 atreplinit() do repl
-    @eval import REPL
-    if !isdefined(repl, :interface)
-        repl.interface = REPL.setup_interface(repl)
-    end
-    REPL.numbered_prompt!(repl)
+    # @eval import REPL
+    # if !isdefined(repl, :interface)
+    #     repl.interface = REPL.setup_interface(repl)
+    # end
+    # REPL.numbered_prompt!(repl)
 
     @eval using Revise
 
     @eval using VimBindings
     # VimBindings.Config.system_clipboard!(true)
 
-    @eval import OhMyREPL
-    @eval OhMyREPL.input_prompt!(" ", :green)
-    @eval OhMyREPL.colorscheme!("Distinguished")
+    # @eval import OhMyREPL
+    # @eval OhMyREPL.input_prompt!(" ", :green)
+    # @eval OhMyREPL.colorscheme!("Distinguished")
 end
