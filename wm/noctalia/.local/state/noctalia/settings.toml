@@ -85,11 +85,11 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 128.0
     box_width = 288.0
-    cx = 288.0
-    cy = 2001.60009765625
+    cx = 144.0
+    cy = 1000.800048828125
     output = "DP-2"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "clock"
 
@@ -159,11 +159,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 128.0
     box_width = 720.0
-    cx = 1920.0
-    cy = 1944.0
+    cx = 960.0
+    cy = 972.0
     output = "DP-2"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -246,11 +246,11 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 448.0
     box_width = 448.0
-    cx = 3520.0
-    cy = 280.0
+    cx = 1760.0
+    cy = 140.0
     output = "DP-2"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "clock"
 
@@ -264,11 +264,11 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 0.0
     box_width = 0.0
-    cx = 3547.800048828125
-    cy = 2005.9998779296875
+    cx = 1773.9000244140625
+    cy = 1002.9999389648438
     output = "DP-2"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "media_player"
 
@@ -341,13 +341,13 @@ transition_duration = 0
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.last]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"
