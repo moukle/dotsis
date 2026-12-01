@@ -341,13 +341,13 @@ transition_duration = 0
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
 
     [wallpaper.last]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_5.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"

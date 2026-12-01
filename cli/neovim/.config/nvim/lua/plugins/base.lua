@@ -127,6 +127,7 @@ return {
                 -- "yaml",
                 "julia",
                 "slang",
+                "hlsl", -- slang's queries inherit hlsl's
                 -- "zig",
             },
         },
