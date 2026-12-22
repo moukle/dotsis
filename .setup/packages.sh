@@ -64,6 +64,7 @@ packages_wm=(
     # "cpio"
 
     "niri"
+    "umbriel"
     "noctalia"
     "gpu-screen-recorder"
     "slurp"

@@ -1,0 +1,233 @@
+# Port of ~/.config/niri/config.kdl. Check edits with `umbriel config validate`.
+
+[general]
+autostart = [
+    "vicinae server",
+    "noctalia",
+    "zen-browser",
+    "~/.local/bin/blur_wallpaper.sh",
+    # "~/.config/umbriel/dev-layout.sh",
+]
+show_cheatsheet = false
+focus_on_activate = false
+
+[environment]
+_JAVA_AWT_WM_NONREPARENTING = "1"
+_JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=gasp"
+QT_QPA_PLATFORMTHEME = "gtk3"
+QT_QPA_PLATFORMTHEME_QT6 = "gtk3"
+
+[output.DP-2]
+hdr = "off"
+bit_depth = 10
+workspaces = ["browser", "dev1", "dev2", "game", "social"]
+
+[input.keyboard]
+layout = "us"
+
+[input.cursor]
+theme = "phinger-cursors-light"
+size = 48
+
+[appearance]
+border_width = 3
+
+[appearance.blur]
+radius = 4
+saturation = 1.5
+
+[appearance.shadow]
+softness = 12
+offset_x = 0
+offset_y = 0
+
+[appearance.tab_bar]
+style = "indicator"
+position = "left"
+# height = 10
+tab_gap = 2
+# corner_radius = 0
+# hide_when_single = true
+
+[colors]
+insert_hint = "#a6733780"
+
+[colors.border]
+focused = "#ffffff"
+unfocused = "#685959"
+
+[colors.tab_bar]
+active = "#a67337"
+active_unfocused = "#dfc9b2"
+urgent = "#b35560"
+
+[layout]
+gap = 15
+
+[layout.struts]
+left = 10
+right = 10
+top = 10
+bottom = 10
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[overview]
+zoom = 0.3
+
+# Window rules: later values override earlier ones.
+
+[[window_rule]]
+match.is_floating = true
+corner_radius = 20
+
+[[window_rule]]
+match.is_focused = true
+shadow = false
+
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty"
+blur = true
+
+[[window_rule]]
+match.app_id = ["^helium$", "^zen$"]
+default_workspace = "browser"
+default_maximize = true
+default_focused = true
+
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty[.]dev1[.]"
+default_workspace = "dev1"
+default_maximize = true
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty[.]dev2[.]"
+default_workspace = "dev2"
+default_focused = false
+
+# nvim and tuicr share one tabbed column; replaces the consume step in niri's dev-layout.sh.
+[[window_rule]]
+match.app_id = "^com[.]mitchellh[.]ghostty[.]dev2[.](nvim|tuicr)$"
+default_scrolling_column = "dev2-edit"
+default_column_display = "tabbed"
+
+[[window_rule]]
+match.title = "^Extension: [(]Bitwarden Password Manager[)]"
+default_floating = true
+default_floating_size_px = { width = 480, height = 900 }
+default_position = { x = 0, y = 0, anchor = "center" }
+default_maximize = false
+default_focused = true
+
+[[window_rule]]
+match.app_id = ["^discord$", "^Spotify$"]
+default_workspace = "social"
+default_focused = true
+
+[[window_rule]]
+match.app_id = ["^steam$", "^DDNet$"]
+default_workspace = "game"
+default_focused = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_[0-9]+_desktop$"
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = [
+    "^noctalia-(notification|dock|panel|attached-panel|osd)$",
+    "^vicinae$",
+]
+blur = true
+blur_optimized = false
+
+[keybinds]
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Tab" = { action = "overview-toggle spread", repeat = false }
+"Alt+Tab" = "spawn noctalia msg window-switcher hold all"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold all reverse"
+
+"Mod+Shift+Ctrl+Q" = "session-quit"
+"Mod+Shift+P" = "dpms-off"
+
+"Mod+Return" = "spawn ghostty --gtk-single-instance=false"
+"Mod+D" = "spawn vicinae toggle"
+"Mod+V" = "spawn vicinae vicinae://extensions/vicinae/clipboard/history"
+"Mod+P" = "spawn noctalia msg settings-toggle"
+"Mod+Shift+Q" = "spawn noctalia msg panel-toggle session"
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86Bluetooth" = "spawn bt"
+
+"Mod+C" = "column-center"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+S" = { action = "window-toggle-floating", repeat = false }
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+J" = "spawn ~/.config/umbriel/focus-vertical.sh down"
+"Mod+K" = "spawn ~/.config/umbriel/focus-vertical.sh up"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Comma" = "window-consume-from-right"
+"Mod+Period" = "window-consume-or-expel-right"
+
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace 6 --create"
+"Mod+Shift+7" = "column-move-to-workspace 7 --create"
+"Mod+Shift+8" = "column-move-to-workspace 8 --create"
+"Mod+Shift+9" = "column-move-to-workspace 9 --create"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Shift+U" = "column-move-to-workspace-next"
+"Mod+Shift+I" = "column-move-to-workspace-previous"
+
+"Mod+Shift+S" = "spawn noctalia msg screenshot-region"
+"Mod+Ctrl+S" = "spawn noctalia msg screenshot-window"
+"Mod+Shift+Ctrl+S" = "spawn noctalia msg screenshot-fullscreen"
+
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 500 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 500 }
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+WheelRight" = "window-focus-right"

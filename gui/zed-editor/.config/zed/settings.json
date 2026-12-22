@@ -11,7 +11,7 @@
     }
   },
   "cli_default_open_behavior": "existing_window",
-  "agent_buffer_font_family": "Maple Mono NF",
+  "agent_buffer_font_family": "Lexend",
   "agent_ui_font_family": "Lexend",
   "agent_servers": {
     "claude-acp": {
@@ -125,7 +125,7 @@
     "diagnostics": false,
   },
   "icon_theme": {
-    "mode": "light",
+    "mode": "dark",
     "light": "Material Icon Theme",
     "dark": "Material Icon Theme",
   },
@@ -142,6 +142,10 @@
     "show_user_picture": false,
   },
   "agent": {
+    "flexible": true,
+    "threads_sidebar": {
+      "position": "right",
+    },
     "expand_terminal_card": false,
     "enable_feedback": false,
     "single_file_review": false,
@@ -235,7 +239,6 @@
       }
     },
     "show_turn_stats": true,
-    "sidebar_side": "right",
     "dock": "right",
     "favorite_models": [
       {
@@ -276,8 +279,8 @@
   },
   "base_keymap": "VSCode",
   "theme": {
-    "mode": "light",
-    "light": "Zedokai Light (Filter Sun)",
+    "mode": "dark",
+    "light": "Zedokai Light",
     "dark": "Zedokai Darker (Filter Spectrum)",
   },
   "unnecessary_code_fade": 0.8,
@@ -287,7 +290,7 @@
     "enabled": true,
     "delay_ms": 0,
   },
-  "ui_font_size": 18.0,
+  "ui_font_size": 20.0,
   "ui_font_family": "Lexend",
   "buffer_font_family": "Maple Mono NF",
   "buffer_font_size": 18,

@@ -10,14 +10,24 @@ awww-daemon --layer bottom --namespace blur &
 until awww query --namespace blur >/dev/null 2>&1; do sleep 0.2; done
 until noctalia msg wallpaper-get >/dev/null 2>&1; do sleep 0.5; done
 
+if [[ $XDG_CURRENT_DESKTOP == umbriel ]]; then
+    events() { umbriel subscribe windows,workspaces,layers; }
+    layers() { umbriel layers --json; }
+    focused_tiled() { umbriel focused-window --json 2>/dev/null | jq -e '.floating == false' >/dev/null; }
+else
+    # niri sends no event when vicinae opens on an empty workspace, so a tick re-checks the layers too.
+    # ponytail: 0.3s poll, switch to a vicinae event hook if it ever exposes one.
+    events() { niri msg -j event-stream & while sleep 0.3; do echo tick; done; }
+    layers() { niri msg -j layers; }
+    focused_tiled() { niri msg -j focused-window | jq -e '. and (.is_floating | not)' >/dev/null; }
+fi
+
 state=""
-# niri sends no event when vicinae opens on an empty workspace, so a tick re-checks the layers too.
-# ponytail: 0.3s poll, switch to a vicinae event hook if it ever exposes one.
-{ niri msg -j event-stream & while sleep 0.3; do echo tick; done; } | while read -r _; do
-    if niri msg -j layers | jq -e 'any(.[]; .namespace == "vicinae")' >/dev/null; then
+events | while read -r _; do
+    if layers | jq -e 'any(.[]; .namespace == "vicinae")' >/dev/null || focused_tiled; then
         want=blur
     else
-        want=$(niri msg -j focused-window | jq -r 'if . and (.is_floating | not) then "blur" else "sharp" end')
+        want=sharp
     fi
     [[ $want == "$state" ]] && continue
     state=$want

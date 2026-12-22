@@ -13,26 +13,13 @@ background_opacity = 0.789999982342124
 capsule = true
 capsule_opacity = 0.4999999888241291
 capsule_thickness = 0.699999988079071
-center = [ "media", "group:g1" ]
-end = [
-    "tray",
-    "current",
-    "recorder",
-    "widget",
-    "battery",
-    "bar",
-    "clipboard",
-    "volume",
-    "notifications",
-    "cpu",
-    "session",
-    "control-center"
-]
+center = [ "media", "group:g1", "bar" ]
+end = [ "tray", "group:g3", "group:g2", "group:g5" ]
 font_family = "SF Pro Rounded"
 margin_ends = 0
 scale = 1.4500000141561031
 shadow = false
-start = [ "group:g4" ]
+start = [ "group:g4", "bar_2", "cat" ]
 thickness = 55
 
     [[bar.default.capsule_group]]
@@ -57,8 +44,44 @@ thickness = 55
     opacity = 0.0
     padding = 0.0
 
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "clipboard", "battery", "cpu" ]
+    opacity = 0.5
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g3"
+    members = [ "volume", "recorder", "widget" ]
+    opacity = 0.5
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g5"
+    members = [ "current", "notifications", "session", "control-center" ]
+    opacity = 0.5
+    padding = 6.0
+
 [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
 warning_threshold = 15
+
+[brightness]
+enable_scheduled_brightness = true
 
 [[control_center.shortcuts]]
 type = "bluetooth"
@@ -83,29 +106,29 @@ widget_order = [ "desktop-widget-0000000000000001" ]
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 128.0
-    box_width = 288.0
-    cx = 144.0
-    cy = 1000.800048828125
+    box_height = 256.0
+    box_width = 272.0
+    cx = 1920.0
+    cy = 1080.0
     output = "DP-2"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "clock"
 
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = true
         background_color = "on_tertiary"
-        background_opacity = 1.0
+        background_opacity = 0.18
         circle = true
-        clock_style = "digital"
+        clock_style = "analog"
+        show_seconds = true
 
 [dock]
-background_opacity = 0.4999999888241291
 enabled = true
 launcher_icon = "dots"
 launcher_position = "start"
-pinned = [ "ddnet", "zen", "com.mitchellh.ghostty", "dev.zed.Zed", "spotify" ]
+pinned = [ "ddnet", "zen", "com.mitchellh.ghostty", "dev.zed.Zed", "spotify", "org.hooklash", "discord" ]
 radius = 76
 reserve_space = false
 shadow = false
@@ -136,6 +159,9 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 
 [location]
 auto_locate = true
+custom_schedule = true
+sunrise = "07:30"
+sunset = "17:30"
 
 [lockscreen]
 blur_intensity = 0.0
@@ -159,11 +185,11 @@ widget_order = [
     [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 128.0
     box_width = 720.0
-    cx = 960.0
-    cy = 972.0
+    cx = 1920.0
+    cy = 1944.0
     output = "DP-2"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "login_box"
 
@@ -246,11 +272,11 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
     box_height = 448.0
     box_width = 448.0
-    cx = 1760.0
-    cy = 140.0
+    cx = 3520.0
+    cy = 280.0
     output = "DP-2"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "clock"
 
@@ -264,11 +290,11 @@ widget_order = [
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
     box_height = 0.0
     box_width = 0.0
-    cx = 1773.9000244140625
-    cy = 1002.9999389648438
+    cx = 3547.800048828125
+    cy = 2005.9998779296875
     output = "DP-2"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "media_player"
 
@@ -298,8 +324,19 @@ media = false
 [plugin_settings."icefish/phone-connect"]
 battery_display = "hidden"
 
+[plugin_settings."noctalia/wallpaper_depth"]
+manager_open_near_click = true
+
 [plugins]
-enabled = [ "oldirtty/color_picker", "noctalia/screen_recorder", "thaer99ob/default-apps", "icefish/phone-connect" ]
+enabled = [
+    "oldirtty/color_picker",
+    "noctalia/screen_recorder",
+    "thaer99ob/default-apps",
+    "noctalia/umbriel-companion",
+    "noctalia/timer",
+    "noctalia/kaomoji",
+    "noctalia/bitwarden"
+]
 
 [shell]
 avatar_path = "/home/mori/Pictures/Wallpapers/Old/Walls/paid/mellomarsh_square.png"
@@ -307,6 +344,11 @@ font_family = "SF Pro Display"
 polkit_agent = true
 screen_time_enabled = true
 ui_scale = 1.4500000141561031
+umbriel_audio_provider_enabled = true
+
+    [shell.launcher]
+    compact = true
+    show_navigation_labels = false
 
     [shell.panel]
     open_near_click_session = true
@@ -316,6 +358,11 @@ ui_scale = 1.4500000141561031
 
     [shell.screenshot]
     directory = "/home/mori/Pictures/screenshots"
+
+    [shell.window_switcher]
+    mru = true
+    show_count = false
+    style = "icons"
 
 [system.monitor]
 gpu_poll_seconds = 5
@@ -341,13 +388,13 @@ transition_duration = 0
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
 
     [wallpaper.last]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/Pictures/Wallpapers/kram/spring/Frühling_6k_7.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"
@@ -383,7 +430,10 @@ transition_duration = 0
     path = "/home/mori/Pictures/Wallpapers/new/forrest-cavale-17x5rTAAvXM-unsplash.jpg"
 
     [[wallpaper.favorite]]
+    custom_palette = "zedokai"
+    palette_source = "custom"
     path = "/home/mori/Pictures/Wallpapers/Rotation/will-xiang-0NlnKkX0Wd8-unsplash.jpg"
+    theme_mode = "auto"
 
     [[wallpaper.favorite]]
     custom_palette = "zedokai_oled"
@@ -428,12 +478,22 @@ interactive = false
 min_length = 40
 
 [widget.bar]
-type = "icefish/phone-connect:bar"
+show_idle_on_horizontal = false
+type = "noctalia/timer:bar"
+
+[widget.bar_2]
+type = "noctalia/umbriel-companion:bar"
 
 [widget.battery]
 display_mode = "graphic"
 scale = 0.7
 show_label = false
+
+[widget.cat]
+type = "noctalia/bongocat:cat"
+
+[widget.clipboard]
+enabled = false
 
 [widget.clock]
 scale = 1.3
