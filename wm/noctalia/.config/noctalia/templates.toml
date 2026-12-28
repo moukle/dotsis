@@ -1,3 +1,8 @@
 [theme.templates.user.niri-border]
 input_path  = "templates/niri-border.kdl"
 output_path = "$XDG_CONFIG_HOME/niri/border.kdl"
+
+[theme.templates.user.psst]
+input_path  = "templates/psst.kdl"
+output_path = "$XDG_CONFIG_HOME/psst/theme.kdl"
+post_hook   = "pkill -f -- 'psst-(polkit-agent|keyring-prompter) --dialog' || true"
