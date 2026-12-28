@@ -7,6 +7,8 @@ autostart = [
     "zen-browser",
     "~/.local/bin/blur_wallpaper.sh",
     # "~/.config/umbriel/dev-layout.sh",
+    "psst-polkit-agent",
+    "psst-keyring-prompter",
 ]
 show_cheatsheet = false
 focus_on_activate = false

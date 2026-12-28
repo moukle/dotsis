@@ -128,7 +128,7 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 enabled = true
 launcher_icon = "dots"
 launcher_position = "start"
-pinned = [ "ddnet", "zen", "com.mitchellh.ghostty", "dev.zed.Zed", "spotify", "org.hooklash", "discord" ]
+pinned = [ "ddnet", "zen", "com.mitchellh.ghostty", "dev.zed.Zed", "spotify", "org.hooklash", "discord", "blender" ]
 radius = 76
 reserve_space = false
 shadow = false
@@ -388,13 +388,13 @@ transition_duration = 0
     pause_on_fullscreen = true
 
     [wallpaper.default]
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Rotation/inapickle.png"
 
     [wallpaper.last]
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Rotation/inapickle.png"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/mori/Pictures/Wallpapers/Old/Walls/DSC_9329.jpg"
+    path = "/home/mori/Pictures/Wallpapers/Rotation/inapickle.png"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/meischta/Pictures/Wallpapers/silas-baisch-ceITO2rlDgc-unsplash.jpg"
@@ -470,6 +470,12 @@ transition_duration = 0
 
     [[wallpaper.favorite]]
     path = "/home/mori/Pictures/Wallpapers/Rotation/DSC_9329_night.jpg"
+
+    [[wallpaper.favorite]]
+    custom_palette = "zedokai_oled"
+    palette_source = "custom"
+    path = "/home/mori/Pictures/Wallpapers/Deep Dark/Lunchbox Scavengers.png"
+    theme_mode = "auto"
 
 [widget.active_window]
 display = "icon_only"

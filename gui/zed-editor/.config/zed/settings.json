@@ -1,6 +1,15 @@
 {
   "diff_view_style": "unified",
   "context_servers": {
+    "baku": {
+      "enabled": true,
+      "command": "/home/mori/.local/bin/ba",
+      "args": [
+        "mcp",
+        "--session",
+        "hooklash-player"
+      ]
+    },
     "inkscape_mcp": {
       "enabled": true,
       "command": "/home/mori/.venvs/inkscape-mcp/bin/inkscape_mcp",
@@ -154,6 +163,30 @@
     "tool_permissions": {
       "default": "confirm",
       "tools": {
+        "mcp:baku:job_wait": {
+          "default": "allow"
+        },
+        "mcp:baku:render_sequence": {
+          "default": "allow"
+        },
+        "mcp:baku:session_info": {
+          "default": "allow"
+        },
+        "mcp:baku:render_contact_sheet": {
+          "default": "allow"
+        },
+        "mcp:baku:snapshot_restore": {
+          "default": "allow"
+        },
+        "mcp:baku:session_save": {
+          "default": "allow"
+        },
+        "mcp:baku:render_frame": {
+          "default": "allow"
+        },
+        "mcp:baku:script_run": {
+          "default": "allow"
+        },
         "copy_path": {
           "always_allow": [
             {
@@ -256,11 +289,11 @@
     ],
     "default_profile": "write",
     "default_model": {
-      "speed": "standard",
-      "effort": "high",
+      "speed": "fast",
+      "effort": "medium",
       "enable_thinking": true,
-      "provider": "anthropic",
-      "model": "claude-opus-5-5",
+      "provider": "openai-subscribed",
+      "model": "gpt-6.3-astra",
     },
   },
   "project_panel": {
